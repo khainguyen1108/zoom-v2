@@ -1,0 +1,29 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: meeting-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/zoom_meeting
+    username: admin
+    password: admin123
+    driver-class-name: org.postgresql.Driver
+
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 10
+      connection-timeout: 30000
+      auto-commit: true
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+
+app:
+  meeting:
+    base-join-url: http://localhost:3000/j

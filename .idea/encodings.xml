@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/common-events/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/common-events/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/libs/common-events/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/libs/common-events/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/libs/common-observability/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/libs/common-observability/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/libs/common-security/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/libs/common-security/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/libs/common-web/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/libs/common-web/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/libs/common/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/services/auth-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/services/auth-service/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/services/meeting-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/services/meeting-service/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/services/user-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/services/user-service/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+  </component>
+</project>
