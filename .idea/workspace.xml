@@ -5,29 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b4f5d983-df3c-4f73-a000-d866eca7a0e5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/entity/PermissionEntity.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/entity/RoleEntity.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/entity/RolePermissionEntity.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/entity/UserRoleEntity.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/entity/id/RolePermissionId.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/entity/id/UserRoleId.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/repository/PermissionRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/repository/RolePermissionRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/repository/RoleRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/repository/UserRoleRepository.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/57b625ca-517a-4d9b-afdb-4f807b0426f2.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/57b625ca-517a-4d9b-afdb-4f807b0426f2.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/57b625ca-517a-4d9b-afdb-4f807b0426f2/storage_v2/_src_/database/zoom_auth.lN57Yg/schema/public.abK9xQ.meta" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/57b625ca-517a-4d9b-afdb-4f807b0426f2/storage_v2/_src_/database/zoom_auth.lN57Yg/schema/public.abK9xQ.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/libs/common-security/src/main/java/com/zoomclone/common/security/config/CommonSecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/libs/common-security/src/main/java/com/zoomclone/common/security/config/CommonSecurityConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/libs/common-security/src/main/java/com/zoomclone/common/security/enums/SystemRoleEnum.java" beforeDir="false" afterPath="$PROJECT_DIR$/libs/common-security/src/main/java/com/zoomclone/common/security/enums/SystemRoleEnum.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/libs/common-security/src/main/java/com/zoomclone/common/security/jwt/JwtAuthenticationFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/libs/common-security/src/main/java/com/zoomclone/common/security/jwt/JwtAuthenticationFilter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/libs/common-security/src/main/java/com/zoomclone/common/security/jwt/JwtTokenProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/libs/common-security/src/main/java/com/zoomclone/common/security/jwt/JwtTokenProvider.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/controller/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/controller/AuthController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/dto/response/AuthResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/dto/response/UserProfileResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/service/AuthService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/service/AuthServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/service/impl/AuthServiceImpl.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -75,61 +54,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="4.01004736640248E-200" />
-      <entry key="S2" value="1.4487989963777117E-50" />
-      <entry key="S5" value="1.5102159668923882E-20" />
-      <entry key="S10" value="2.055426340325899E-10" />
-      <entry key="S30" value="0.0018124976532998612" />
-      <entry key="S60" value="0.12120086398143348" />
-      <entry key="M2" value="1.1663650282927571" />
-      <entry key="M5" value="5.698497603345379" />
-      <entry key="M10" value="12.36248239379675" />
-      <entry key="M15" value="18.568368204206507" />
-      <entry key="M30" value="35.80427086379049" />
-      <entry key="H1" value="65.03236210603956" />
-      <entry key="H2" value="112.67244688456631" />
-      <entry key="H4" value="170.78065252823026" />
-      <entry key="D1" value="266.69436529357193" />
-      <entry key="W1" value="290.7089544714701" />
+      <entry key="MS100" value="1.0048381057535711" />
+      <entry key="MS500" value="1.911412909728371" />
+      <entry key="S2" value="4.517445853914079" />
+      <entry key="S5" value="5.818498828361515" />
+      <entry key="S10" value="6.371756133396641" />
+      <entry key="S30" value="6.781807491653757" />
+      <entry key="S60" value="6.931725628537188" />
+      <entry key="M2" value="7.631939689189584" />
+      <entry key="M5" value="11.590020208849202" />
+      <entry key="M10" value="18.11087290044369" />
+      <entry key="M15" value="24.2970652039979" />
+      <entry key="M30" value="41.56055814187394" />
+      <entry key="H1" value="70.8944601819157" />
+      <entry key="H2" value="118.68305037268185" />
+      <entry key="H4" value="177.02941454383455" />
+      <entry key="D1" value="273.4985252861081" />
+      <entry key="W1" value="297.6784495178824" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0000000000046574" />
-      <entry key="S30" value="1.0001669997238762" />
-      <entry key="S60" value="1.0129243439503104" />
-      <entry key="M2" value="1.1170952389451785" />
-      <entry key="M5" value="1.8771919971746662" />
-      <entry key="M10" value="4.654358027667038" />
-      <entry key="M15" value="8.321674236247603" />
-      <entry key="M30" value="19.56557099687693" />
-      <entry key="H1" value="37.314057318633374" />
-      <entry key="H2" value="62.576643088677024" />
-      <entry key="H4" value="91.05687023781097" />
-      <entry key="D1" value="136.00307488929792" />
-      <entry key="W1" value="147.03548269077675" />
+      <entry key="MS100" value="2.932546915370091E-276" />
+      <entry key="MS500" value="7.824363054779746E-56" />
+      <entry key="S2" value="1.6724850655958313E-14" />
+      <entry key="S5" value="3.0856374678105917E-6" />
+      <entry key="S10" value="0.0017565982659217597" />
+      <entry key="S30" value="0.12067852802479725" />
+      <entry key="S60" value="0.35184853770037244" />
+      <entry key="M2" value="0.6583844601364006" />
+      <entry key="M5" value="1.519373132507795" />
+      <entry key="M10" value="4.18733456099443" />
+      <entry key="M15" value="7.755252817243318" />
+      <entry key="M30" value="18.887964224857154" />
+      <entry key="H1" value="36.6622223227722" />
+      <entry key="H2" value="62.02766290030161" />
+      <entry key="H4" value="90.65657281828106" />
+      <entry key="D1" value="135.90324410885515" />
+      <entry key="W1" value="147.02005941891366" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.0529697638030145E-4" />
-      <entry key="MS500" value="0.18301071199320318" />
-      <entry key="S2" value="0.6540623157171656" />
-      <entry key="S5" value="0.8438157961300179" />
-      <entry key="S10" value="0.9185944679121254" />
-      <entry key="S30" value="0.9740156125320548" />
-      <entry key="S60" value="1.1182348636238963" />
-      <entry key="M2" value="2.267424695477324" />
-      <entry key="M5" value="7.55254151178929" />
-      <entry key="M10" value="16.987705449602963" />
-      <entry key="M15" value="26.85802038235688" />
-      <entry key="M30" value="55.33658637127797" />
-      <entry key="H1" value="102.31663202956155" />
-      <entry key="H2" value="175.2245467340886" />
-      <entry key="H4" value="261.81970459251266" />
-      <entry key="D1" value="402.69300144931873" />
-      <entry key="W1" value="437.7437514720589" />
+      <entry key="MS100" value="0.977205153092497" />
+      <entry key="MS500" value="1.869397433342757" />
+      <entry key="S2" value="4.478920949905095" />
+      <entry key="S5" value="5.7978068038432395" />
+      <entry key="S10" value="6.361921552263568" />
+      <entry key="S30" value="6.895026512626673" />
+      <entry key="S60" value="7.275976451881984" />
+      <entry key="M2" value="8.279825240039854" />
+      <entry key="M5" value="13.090236232990975" />
+      <entry key="M10" value="22.271784878798048" />
+      <entry key="M15" value="32.022334791888404" />
+      <entry key="M30" value="60.41634817216838" />
+      <entry key="H1" value="107.52738023729832" />
+      <entry key="H2" value="180.68636773485827" />
+      <entry key="H4" value="267.66823871139854" />
+      <entry key="D1" value="409.3973324514835" />
+      <entry key="W1" value="444.6978231088018" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
