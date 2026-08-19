@@ -110,7 +110,8 @@ public class JwtTokenProvider {
         return claims.get("email", String.class);
     }
 
-    public List<?> getRolesFromToken(String token) {
+    @SuppressWarnings("unchecked")
+    public List<String> getRolesFromToken(String token) {
         Claims claims = getClaimsFromToken(token);
         return claims.get("roles", List.class);
     }

@@ -4,7 +4,31 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b4f5d983-df3c-4f73-a000-d866eca7a0e5" name="Changes" comment="" />
+    <list default="true" id="b4f5d983-df3c-4f73-a000-d866eca7a0e5" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/entity/PermissionEntity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/entity/RoleEntity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/entity/RolePermissionEntity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/entity/UserRoleEntity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/entity/id/RolePermissionId.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/entity/id/UserRoleId.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/repository/PermissionRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/repository/RolePermissionRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/repository/RoleRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/repository/UserRoleRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/57b625ca-517a-4d9b-afdb-4f807b0426f2.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/57b625ca-517a-4d9b-afdb-4f807b0426f2.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/57b625ca-517a-4d9b-afdb-4f807b0426f2/storage_v2/_src_/database/zoom_auth.lN57Yg/schema/public.abK9xQ.meta" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/57b625ca-517a-4d9b-afdb-4f807b0426f2/storage_v2/_src_/database/zoom_auth.lN57Yg/schema/public.abK9xQ.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/libs/common-security/src/main/java/com/zoomclone/common/security/config/CommonSecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/libs/common-security/src/main/java/com/zoomclone/common/security/config/CommonSecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/libs/common-security/src/main/java/com/zoomclone/common/security/enums/SystemRoleEnum.java" beforeDir="false" afterPath="$PROJECT_DIR$/libs/common-security/src/main/java/com/zoomclone/common/security/enums/SystemRoleEnum.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/libs/common-security/src/main/java/com/zoomclone/common/security/jwt/JwtAuthenticationFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/libs/common-security/src/main/java/com/zoomclone/common/security/jwt/JwtAuthenticationFilter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/libs/common-security/src/main/java/com/zoomclone/common/security/jwt/JwtTokenProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/libs/common-security/src/main/java/com/zoomclone/common/security/jwt/JwtTokenProvider.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/controller/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/controller/AuthController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/dto/response/AuthResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/dto/response/UserProfileResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/service/AuthService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/service/AuthServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/services/auth-service/src/main/java/com/zoomclone/auth/service/impl/AuthServiceImpl.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -17,83 +41,95 @@
     </colors>
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="96" />
+    <option name="cachedIndexableFilesCount" value="97" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="com.intellij.jpb.FlywayMigrationScript" />
-        <option value="Interface" />
         <option value="Enum" />
         <option value="Class" />
+        <option value="Interface" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;khainguyen1108&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/khainguyen1108/zoom-v2.git&quot;,
+    &quot;accountId&quot;: &quot;09fe746d-c5c6-4001-9c8b-49efd1a1a8e0&quot;
+  }
+}</component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000024191995" />
-      <entry key="S2" value="1.015036745536621" />
-      <entry key="S5" value="1.3971484582285085" />
-      <entry key="S10" value="2.3096391858511724" />
-      <entry key="S30" value="4.237898037205168" />
-      <entry key="S60" value="5.892522867331764" />
-      <entry key="M2" value="9.322868054847678" />
-      <entry key="M5" value="16.866130514745308" />
-      <entry key="M10" value="24.827436897166606" />
-      <entry key="M15" value="30.7413899774957" />
-      <entry key="M30" value="43.547906558288204" />
-      <entry key="H1" value="66.76589566789046" />
-      <entry key="H2" value="108.295348009936" />
-      <entry key="H4" value="157.0066593343584" />
-      <entry key="D1" value="231.9018178219072" />
-      <entry key="W1" value="249.82622340778406" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="4.01004736640248E-200" />
+      <entry key="S2" value="1.4487989963777117E-50" />
+      <entry key="S5" value="1.5102159668923882E-20" />
+      <entry key="S10" value="2.055426340325899E-10" />
+      <entry key="S30" value="0.0018124976532998612" />
+      <entry key="S60" value="0.12120086398143348" />
+      <entry key="M2" value="1.1663650282927571" />
+      <entry key="M5" value="5.698497603345379" />
+      <entry key="M10" value="12.36248239379675" />
+      <entry key="M15" value="18.568368204206507" />
+      <entry key="M30" value="35.80427086379049" />
+      <entry key="H1" value="65.03236210603956" />
+      <entry key="H2" value="112.67244688456631" />
+      <entry key="H4" value="170.78065252823026" />
+      <entry key="D1" value="266.69436529357193" />
+      <entry key="W1" value="290.7089544714701" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.3651428180110915E-41" />
-      <entry key="MS500" value="6.71483921048636E-9" />
-      <entry key="S2" value="0.009088048543659001" />
-      <entry key="S5" value="0.17590387876417854" />
-      <entry key="S10" value="0.6052767065622658" />
-      <entry key="S30" value="1.833404147723531" />
-      <entry key="S60" value="3.2758441662879694" />
-      <entry key="M2" value="6.223216573524589" />
-      <entry key="M5" value="12.18745630425939" />
-      <entry key="M10" value="17.617222743590812" />
-      <entry key="M15" value="21.267499086855292" />
-      <entry key="M30" value="28.56824455978893" />
-      <entry key="H1" value="40.07590817779958" />
-      <entry key="H2" value="59.348661588826324" />
-      <entry key="H4" value="81.38944569030056" />
-      <entry key="D1" value="114.70305198069761" />
-      <entry key="W1" value="122.60353130465492" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0000000000046574" />
+      <entry key="S30" value="1.0001669997238762" />
+      <entry key="S60" value="1.0129243439503104" />
+      <entry key="M2" value="1.1170952389451785" />
+      <entry key="M5" value="1.8771919971746662" />
+      <entry key="M10" value="4.654358027667038" />
+      <entry key="M15" value="8.321674236247603" />
+      <entry key="M30" value="19.56557099687693" />
+      <entry key="H1" value="37.314057318633374" />
+      <entry key="H2" value="62.576643088677024" />
+      <entry key="H4" value="91.05687023781097" />
+      <entry key="D1" value="136.00307488929792" />
+      <entry key="W1" value="147.03548269077675" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.116335815559091E-6" />
-      <entry key="MS500" value="0.07330218798405698" />
-      <entry key="S2" value="0.5390447969117457" />
-      <entry key="S5" value="1.2826546991074623" />
-      <entry key="S10" value="2.6799188759627843" />
-      <entry key="S30" value="5.916024679694662" />
-      <entry key="S60" value="9.046077388371728" />
-      <entry key="M2" value="15.435022459524829" />
-      <entry key="M5" value="28.96437143202517" />
-      <entry key="M10" value="42.37790903661783" />
-      <entry key="M15" value="51.95458788155896" />
-      <entry key="M30" value="72.07913712528804" />
-      <entry key="H1" value="106.81460793807209" />
-      <entry key="H2" value="167.62275273256478" />
-      <entry key="H4" value="238.38107466739737" />
-      <entry key="D1" value="346.60125955034994" />
-      <entry key="W1" value="372.42920162685175" />
+      <entry key="MS100" value="2.0529697638030145E-4" />
+      <entry key="MS500" value="0.18301071199320318" />
+      <entry key="S2" value="0.6540623157171656" />
+      <entry key="S5" value="0.8438157961300179" />
+      <entry key="S10" value="0.9185944679121254" />
+      <entry key="S30" value="0.9740156125320548" />
+      <entry key="S60" value="1.1182348636238963" />
+      <entry key="M2" value="2.267424695477324" />
+      <entry key="M5" value="7.55254151178929" />
+      <entry key="M10" value="16.987705449602963" />
+      <entry key="M15" value="26.85802038235688" />
+      <entry key="M30" value="55.33658637127797" />
+      <entry key="H1" value="102.31663202956155" />
+      <entry key="H2" value="175.2245467340886" />
+      <entry key="H4" value="261.81970459251266" />
+      <entry key="D1" value="402.69300144931873" />
+      <entry key="W1" value="437.7437514720589" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -105,46 +141,47 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Docker.docker.postgres: Compose Deployment.executor": "Run",
-    "Docker.docker.redis: Compose Deployment.executor": "Run",
-    "Docker.docker: Compose Deployment.executor": "Run",
-    "Maven.zoom- [clean].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RequestMappingsPanelOrder0": "0",
-    "RequestMappingsPanelOrder1": "1",
-    "RequestMappingsPanelWidth0": "75",
-    "RequestMappingsPanelWidth1": "75",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.go.formatter.settings.were.checked": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Spring Boot.AuthServiceApplication.executor": "Run",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "master",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.37586206",
-    "run.configurations.included.in.services": "true",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Docker.docker.postgres: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.docker.redis: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.docker: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.zoom- [clean].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.formatter.settings.were.checked&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.AuthServiceApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.37586206&quot;,
+    &quot;run.configurations.included.in.services&quot;: &quot;true&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "DatabaseDriversLRU": [
-      "postgresql"
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;postgresql&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\zoom-\docs" />
@@ -173,7 +210,7 @@
       </map>
     </option>
   </component>
-  <component name="RunManager" selected="Docker.docker.redis: Compose Deployment">
+  <component name="RunManager" selected="Spring Boot.AuthServiceApplication">
     <configuration name="AuthServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="auth-service" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.zoomclone.auth.AuthServiceApplication" />

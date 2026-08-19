@@ -3,9 +3,17 @@
   <database-model serializer="dbm" dbms="POSTGRES" family-id="POSTGRES" format-version="4.55">
     <root id="1">
       <DateStyle>mdy</DateStyle>
-      <IntrospectionStateNumber>770</IntrospectionStateNumber>
+      <Grants>1||-9223372036854775808|c|G
+1||10|c|G
+1||10|C|G
+1||10|T|G
+4||-9223372036854775808|c|G
+4||10|c|G
+4||10|C|G
+4||10|T|G</Grants>
+      <IntrospectionStateNumber>781</IntrospectionStateNumber>
       <ServerVersion>17.1</ServerVersion>
-      <StartupTime>1787109310</StartupTime>
+      <StartupTime>1787131507</StartupTime>
       <TimeZones>true ACDT
 true ACSST
 false ACST
@@ -810,7 +818,7 @@ true posixrules
 13262||10|C|G
 13262||-9223372036854775808|U|G
 13262||10|U|G</Grants>
-      <IntrospectionStateNumber>770</IntrospectionStateNumber>
+      <IntrospectionStateNumber>781</IntrospectionStateNumber>
       <ObjectId>16389</ObjectId>
       <OwnerName>admin</OwnerName>
     </database>
@@ -4233,11 +4241,11 @@ true posixrules
       <AutoIntrospectionLevel>3</AutoIntrospectionLevel>
       <Comment>standard public schema</Comment>
       <Current>1</Current>
-      <LastIntrospectionL1Xid>770</LastIntrospectionL1Xid>
-      <LastIntrospectionL2Xid>770</LastIntrospectionL2Xid>
-      <LastIntrospectionL3Xid>770</LastIntrospectionL3Xid>
+      <LastIntrospectionL1Xid>781</LastIntrospectionL1Xid>
+      <LastIntrospectionL2Xid>781</LastIntrospectionL2Xid>
+      <LastIntrospectionL3Xid>781</LastIntrospectionL3Xid>
       <LastIntrospectionLevel>3</LastIntrospectionLevel>
-      <LastIntrospectionLocalTimestamp>2026-08-19.04:44:29</LastIntrospectionLocalTimestamp>
+      <LastIntrospectionLocalTimestamp>2026-08-19.10:02:28</LastIntrospectionLocalTimestamp>
       <LastIntrospectionVersion>260210</LastIntrospectionVersion>
       <ObjectId>2200</ObjectId>
       <StateNumber>532</StateNumber>
@@ -4245,181 +4253,598 @@ true posixrules
     </schema>
     <table id="267" parent="266" name="auth_users">
       <DetailsLevel>2</DetailsLevel>
-      <ObjectId>16399</ObjectId>
-      <StateNumber>768</StateNumber>
+      <ObjectId>24586</ObjectId>
+      <StateNumber>776</StateNumber>
       <AccessMethodId>2</AccessMethodId>
       <OwnerName>admin</OwnerName>
     </table>
     <table id="268" parent="266" name="flyway_schema_history">
       <DetailsLevel>2</DetailsLevel>
-      <ObjectId>16390</ObjectId>
-      <StateNumber>755</StateNumber>
+      <ObjectId>24577</ObjectId>
+      <StateNumber>773</StateNumber>
       <AccessMethodId>2</AccessMethodId>
       <OwnerName>admin</OwnerName>
     </table>
-    <column id="269" parent="267" name="id">
+    <table id="269" parent="266" name="permissions">
+      <DetailsLevel>2</DetailsLevel>
+      <ObjectId>24619</ObjectId>
+      <StateNumber>778</StateNumber>
+      <AccessMethodId>2</AccessMethodId>
+      <OwnerName>admin</OwnerName>
+    </table>
+    <table id="270" parent="266" name="refresh_tokens">
+      <DetailsLevel>2</DetailsLevel>
+      <ObjectId>24596</ObjectId>
+      <StateNumber>776</StateNumber>
+      <AccessMethodId>2</AccessMethodId>
+      <OwnerName>admin</OwnerName>
+    </table>
+    <table id="271" parent="266" name="role_permissions">
+      <DetailsLevel>2</DetailsLevel>
+      <ObjectId>24643</ObjectId>
+      <StateNumber>778</StateNumber>
+      <AccessMethodId>2</AccessMethodId>
+      <OwnerName>admin</OwnerName>
+    </table>
+    <table id="272" parent="266" name="roles">
+      <DetailsLevel>2</DetailsLevel>
+      <ObjectId>24612</ObjectId>
+      <StateNumber>778</StateNumber>
+      <AccessMethodId>2</AccessMethodId>
+      <OwnerName>admin</OwnerName>
+    </table>
+    <table id="273" parent="266" name="user_roles">
+      <DetailsLevel>2</DetailsLevel>
+      <ObjectId>24628</ObjectId>
+      <StateNumber>778</StateNumber>
+      <AccessMethodId>2</AccessMethodId>
+      <OwnerName>admin</OwnerName>
+    </table>
+    <column id="274" parent="267" name="id">
       <NotNull>1</NotNull>
       <Position>1</Position>
-      <StateNumber>768</StateNumber>
+      <StateNumber>774</StateNumber>
       <StoredType>uuid|0s</StoredType>
       <TypeId>2950</TypeId>
     </column>
-    <column id="270" parent="267" name="email">
+    <column id="275" parent="267" name="email">
       <NotNull>1</NotNull>
       <Position>2</Position>
-      <StateNumber>768</StateNumber>
+      <StateNumber>774</StateNumber>
       <StoredType>varchar(255)|0s</StoredType>
       <TypeId>1043</TypeId>
     </column>
-    <column id="271" parent="267" name="password_hash">
+    <column id="276" parent="267" name="password_hash">
       <NotNull>1</NotNull>
       <Position>3</Position>
-      <StateNumber>768</StateNumber>
+      <StateNumber>774</StateNumber>
       <StoredType>varchar(255)|0s</StoredType>
       <TypeId>1043</TypeId>
     </column>
-    <column id="272" parent="267" name="status">
+    <column id="277" parent="267" name="full_name">
       <NotNull>1</NotNull>
       <Position>4</Position>
-      <StateNumber>768</StateNumber>
+      <StateNumber>774</StateNumber>
+      <StoredType>varchar(255)|0s</StoredType>
+      <TypeId>1043</TypeId>
+    </column>
+    <column id="278" parent="267" name="avatar_url">
+      <Position>5</Position>
+      <StateNumber>774</StateNumber>
+      <StoredType>text|0s</StoredType>
+      <TypeId>25</TypeId>
+    </column>
+    <column id="279" parent="267" name="status">
+      <NotNull>1</NotNull>
+      <Position>6</Position>
+      <StateNumber>774</StateNumber>
       <StoredType>varchar(30)|0s</StoredType>
       <TypeId>1043</TypeId>
     </column>
-    <column id="273" parent="267" name="created_at">
+    <column id="280" parent="267" name="created_at">
       <NotNull>1</NotNull>
-      <Position>5</Position>
-      <StateNumber>768</StateNumber>
+      <Position>7</Position>
+      <StateNumber>774</StateNumber>
       <StoredType>timestamp with time zone|0s</StoredType>
       <TypeId>1184</TypeId>
     </column>
-    <column id="274" parent="267" name="updated_at">
+    <column id="281" parent="267" name="updated_at">
       <NotNull>1</NotNull>
-      <Position>6</Position>
-      <StateNumber>768</StateNumber>
+      <Position>8</Position>
+      <StateNumber>774</StateNumber>
       <StoredType>timestamp with time zone|0s</StoredType>
       <TypeId>1184</TypeId>
     </column>
-    <index id="275" parent="267" name="auth_users_pkey">
+    <index id="282" parent="267" name="auth_users_pkey">
       <ColNames>id</ColNames>
       <NameSurrogate>1</NameSurrogate>
-      <ObjectId>16404</ObjectId>
+      <ObjectId>24591</ObjectId>
       <Primary>1</Primary>
-      <StateNumber>768</StateNumber>
+      <StateNumber>774</StateNumber>
       <Unique>1</Unique>
       <AccessMethodId>403</AccessMethodId>
     </index>
-    <index id="276" parent="267" name="auth_users_email_key">
+    <index id="283" parent="267" name="auth_users_email_key">
       <ColNames>email</ColNames>
       <NameSurrogate>1</NameSurrogate>
-      <ObjectId>16406</ObjectId>
-      <StateNumber>768</StateNumber>
+      <ObjectId>24593</ObjectId>
+      <StateNumber>774</StateNumber>
       <Unique>1</Unique>
       <AccessMethodId>403</AccessMethodId>
       <CollationNames>default</CollationNames>
       <CollationIds>100</CollationIds>
       <CollationParentNames>pg_catalog</CollationParentNames>
     </index>
-    <key id="277" parent="267" name="auth_users_pkey">
+    <index id="284" parent="267" name="idx_auth_users_email">
+      <ColNames>email</ColNames>
+      <ObjectId>24595</ObjectId>
+      <StateNumber>774</StateNumber>
+      <AccessMethodId>403</AccessMethodId>
+      <CollationNames>default</CollationNames>
+      <CollationIds>100</CollationIds>
+      <CollationParentNames>pg_catalog</CollationParentNames>
+    </index>
+    <key id="285" parent="267" name="auth_users_pkey">
       <NameSurrogate>1</NameSurrogate>
-      <ObjectId>16405</ObjectId>
+      <ObjectId>24592</ObjectId>
       <Primary>1</Primary>
-      <StateNumber>768</StateNumber>
-      <UnderlyingIndexId>16404</UnderlyingIndexId>
+      <StateNumber>774</StateNumber>
+      <UnderlyingIndexId>24591</UnderlyingIndexId>
     </key>
-    <key id="278" parent="267" name="auth_users_email_key">
+    <key id="286" parent="267" name="auth_users_email_key">
       <NameSurrogate>1</NameSurrogate>
-      <ObjectId>16407</ObjectId>
-      <StateNumber>768</StateNumber>
-      <UnderlyingIndexId>16406</UnderlyingIndexId>
+      <ObjectId>24594</ObjectId>
+      <StateNumber>774</StateNumber>
+      <UnderlyingIndexId>24593</UnderlyingIndexId>
     </key>
-    <column id="279" parent="268" name="installed_rank">
+    <column id="287" parent="268" name="installed_rank">
       <NotNull>1</NotNull>
       <Position>1</Position>
-      <StateNumber>755</StateNumber>
+      <StateNumber>773</StateNumber>
       <StoredType>integer|0s</StoredType>
       <TypeId>23</TypeId>
     </column>
-    <column id="280" parent="268" name="version">
+    <column id="288" parent="268" name="version">
       <Position>2</Position>
-      <StateNumber>755</StateNumber>
+      <StateNumber>773</StateNumber>
       <StoredType>varchar(50)|0s</StoredType>
       <TypeId>1043</TypeId>
     </column>
-    <column id="281" parent="268" name="description">
+    <column id="289" parent="268" name="description">
       <NotNull>1</NotNull>
       <Position>3</Position>
-      <StateNumber>755</StateNumber>
+      <StateNumber>773</StateNumber>
       <StoredType>varchar(200)|0s</StoredType>
       <TypeId>1043</TypeId>
     </column>
-    <column id="282" parent="268" name="type">
+    <column id="290" parent="268" name="type">
       <NotNull>1</NotNull>
       <Position>4</Position>
-      <StateNumber>755</StateNumber>
+      <StateNumber>773</StateNumber>
       <StoredType>varchar(20)|0s</StoredType>
       <TypeId>1043</TypeId>
     </column>
-    <column id="283" parent="268" name="script">
+    <column id="291" parent="268" name="script">
       <NotNull>1</NotNull>
       <Position>5</Position>
-      <StateNumber>755</StateNumber>
+      <StateNumber>773</StateNumber>
       <StoredType>varchar(1000)|0s</StoredType>
       <TypeId>1043</TypeId>
     </column>
-    <column id="284" parent="268" name="checksum">
+    <column id="292" parent="268" name="checksum">
       <Position>6</Position>
-      <StateNumber>755</StateNumber>
+      <StateNumber>773</StateNumber>
       <StoredType>integer|0s</StoredType>
       <TypeId>23</TypeId>
     </column>
-    <column id="285" parent="268" name="installed_by">
+    <column id="293" parent="268" name="installed_by">
       <NotNull>1</NotNull>
       <Position>7</Position>
-      <StateNumber>755</StateNumber>
+      <StateNumber>773</StateNumber>
       <StoredType>varchar(100)|0s</StoredType>
       <TypeId>1043</TypeId>
     </column>
-    <column id="286" parent="268" name="installed_on">
+    <column id="294" parent="268" name="installed_on">
       <DefaultExpression>now()</DefaultExpression>
       <NotNull>1</NotNull>
       <Position>8</Position>
-      <StateNumber>755</StateNumber>
+      <StateNumber>773</StateNumber>
       <StoredType>timestamp|0s</StoredType>
       <TypeId>1114</TypeId>
     </column>
-    <column id="287" parent="268" name="execution_time">
+    <column id="295" parent="268" name="execution_time">
       <NotNull>1</NotNull>
       <Position>9</Position>
-      <StateNumber>755</StateNumber>
+      <StateNumber>773</StateNumber>
       <StoredType>integer|0s</StoredType>
       <TypeId>23</TypeId>
     </column>
-    <column id="288" parent="268" name="success">
+    <column id="296" parent="268" name="success">
       <NotNull>1</NotNull>
       <Position>10</Position>
-      <StateNumber>755</StateNumber>
+      <StateNumber>773</StateNumber>
       <StoredType>boolean|0s</StoredType>
       <TypeId>16</TypeId>
     </column>
-    <index id="289" parent="268" name="flyway_schema_history_pk">
+    <index id="297" parent="268" name="flyway_schema_history_pk">
       <ColNames>installed_rank</ColNames>
-      <ObjectId>16396</ObjectId>
+      <ObjectId>24583</ObjectId>
       <Primary>1</Primary>
-      <StateNumber>755</StateNumber>
+      <StateNumber>773</StateNumber>
       <Unique>1</Unique>
       <AccessMethodId>403</AccessMethodId>
     </index>
-    <index id="290" parent="268" name="flyway_schema_history_s_idx">
+    <index id="298" parent="268" name="flyway_schema_history_s_idx">
       <ColNames>success</ColNames>
-      <ObjectId>16398</ObjectId>
-      <StateNumber>755</StateNumber>
+      <ObjectId>24585</ObjectId>
+      <StateNumber>773</StateNumber>
       <AccessMethodId>403</AccessMethodId>
     </index>
-    <key id="291" parent="268" name="flyway_schema_history_pk">
-      <ObjectId>16397</ObjectId>
+    <key id="299" parent="268" name="flyway_schema_history_pk">
+      <ObjectId>24584</ObjectId>
       <Primary>1</Primary>
-      <StateNumber>755</StateNumber>
-      <UnderlyingIndexId>16396</UnderlyingIndexId>
+      <StateNumber>773</StateNumber>
+      <UnderlyingIndexId>24583</UnderlyingIndexId>
+    </key>
+    <column id="300" parent="269" name="id">
+      <NotNull>1</NotNull>
+      <Position>1</Position>
+      <StateNumber>778</StateNumber>
+      <StoredType>uuid|0s</StoredType>
+      <TypeId>2950</TypeId>
+    </column>
+    <column id="301" parent="269" name="code">
+      <NotNull>1</NotNull>
+      <Position>2</Position>
+      <StateNumber>778</StateNumber>
+      <StoredType>varchar(100)|0s</StoredType>
+      <TypeId>1043</TypeId>
+    </column>
+    <column id="302" parent="269" name="name">
+      <NotNull>1</NotNull>
+      <Position>3</Position>
+      <StateNumber>778</StateNumber>
+      <StoredType>varchar(150)|0s</StoredType>
+      <TypeId>1043</TypeId>
+    </column>
+    <column id="303" parent="269" name="description">
+      <Position>4</Position>
+      <StateNumber>778</StateNumber>
+      <StoredType>varchar(255)|0s</StoredType>
+      <TypeId>1043</TypeId>
+    </column>
+    <column id="304" parent="269" name="created_at">
+      <NotNull>1</NotNull>
+      <Position>5</Position>
+      <StateNumber>778</StateNumber>
+      <StoredType>timestamp with time zone|0s</StoredType>
+      <TypeId>1184</TypeId>
+    </column>
+    <column id="305" parent="269" name="updated_at">
+      <NotNull>1</NotNull>
+      <Position>6</Position>
+      <StateNumber>778</StateNumber>
+      <StoredType>timestamp with time zone|0s</StoredType>
+      <TypeId>1184</TypeId>
+    </column>
+    <index id="306" parent="269" name="pk_permissions">
+      <ColNames>id</ColNames>
+      <ObjectId>24624</ObjectId>
+      <Primary>1</Primary>
+      <StateNumber>778</StateNumber>
+      <Unique>1</Unique>
+      <AccessMethodId>403</AccessMethodId>
+    </index>
+    <index id="307" parent="269" name="uk_permissions_code">
+      <ColNames>code</ColNames>
+      <ObjectId>24626</ObjectId>
+      <StateNumber>778</StateNumber>
+      <Unique>1</Unique>
+      <AccessMethodId>403</AccessMethodId>
+      <CollationNames>default</CollationNames>
+      <CollationIds>100</CollationIds>
+      <CollationParentNames>pg_catalog</CollationParentNames>
+    </index>
+    <key id="308" parent="269" name="pk_permissions">
+      <ObjectId>24625</ObjectId>
+      <Primary>1</Primary>
+      <StateNumber>778</StateNumber>
+      <UnderlyingIndexId>24624</UnderlyingIndexId>
+    </key>
+    <key id="309" parent="269" name="uk_permissions_code">
+      <ObjectId>24627</ObjectId>
+      <StateNumber>778</StateNumber>
+      <UnderlyingIndexId>24626</UnderlyingIndexId>
+    </key>
+    <column id="310" parent="270" name="id">
+      <NotNull>1</NotNull>
+      <Position>1</Position>
+      <StateNumber>776</StateNumber>
+      <StoredType>uuid|0s</StoredType>
+      <TypeId>2950</TypeId>
+    </column>
+    <column id="311" parent="270" name="user_id">
+      <NotNull>1</NotNull>
+      <Position>2</Position>
+      <StateNumber>776</StateNumber>
+      <StoredType>uuid|0s</StoredType>
+      <TypeId>2950</TypeId>
+    </column>
+    <column id="312" parent="270" name="token_hash">
+      <NotNull>1</NotNull>
+      <Position>3</Position>
+      <StateNumber>776</StateNumber>
+      <StoredType>varchar(255)|0s</StoredType>
+      <TypeId>1043</TypeId>
+    </column>
+    <column id="313" parent="270" name="device_id">
+      <Position>4</Position>
+      <StateNumber>776</StateNumber>
+      <StoredType>varchar(255)|0s</StoredType>
+      <TypeId>1043</TypeId>
+    </column>
+    <column id="314" parent="270" name="expires_at">
+      <NotNull>1</NotNull>
+      <Position>5</Position>
+      <StateNumber>776</StateNumber>
+      <StoredType>timestamp with time zone|0s</StoredType>
+      <TypeId>1184</TypeId>
+    </column>
+    <column id="315" parent="270" name="revoked_at">
+      <Position>6</Position>
+      <StateNumber>776</StateNumber>
+      <StoredType>timestamp with time zone|0s</StoredType>
+      <TypeId>1184</TypeId>
+    </column>
+    <column id="316" parent="270" name="created_at">
+      <NotNull>1</NotNull>
+      <Position>7</Position>
+      <StateNumber>776</StateNumber>
+      <StoredType>timestamp with time zone|0s</StoredType>
+      <TypeId>1184</TypeId>
+    </column>
+    <foreign-key id="317" parent="270" name="refresh_tokens_user_id_fkey">
+      <ColNames>user_id</ColNames>
+      <NameSurrogate>1</NameSurrogate>
+      <ObjectId>24605</ObjectId>
+      <OnDelete>cascade</OnDelete>
+      <StateNumber>776</StateNumber>
+      <RefKeyColPositions>1</RefKeyColPositions>
+      <RefTableId>24586</RefTableId>
+    </foreign-key>
+    <index id="318" parent="270" name="refresh_tokens_pkey">
+      <ColNames>id</ColNames>
+      <NameSurrogate>1</NameSurrogate>
+      <ObjectId>24601</ObjectId>
+      <Primary>1</Primary>
+      <StateNumber>776</StateNumber>
+      <Unique>1</Unique>
+      <AccessMethodId>403</AccessMethodId>
+    </index>
+    <index id="319" parent="270" name="refresh_tokens_token_hash_key">
+      <ColNames>token_hash</ColNames>
+      <NameSurrogate>1</NameSurrogate>
+      <ObjectId>24603</ObjectId>
+      <StateNumber>776</StateNumber>
+      <Unique>1</Unique>
+      <AccessMethodId>403</AccessMethodId>
+      <CollationNames>default</CollationNames>
+      <CollationIds>100</CollationIds>
+      <CollationParentNames>pg_catalog</CollationParentNames>
+    </index>
+    <index id="320" parent="270" name="idx_refresh_tokens_user_id">
+      <ColNames>user_id</ColNames>
+      <ObjectId>24610</ObjectId>
+      <StateNumber>776</StateNumber>
+      <AccessMethodId>403</AccessMethodId>
+    </index>
+    <index id="321" parent="270" name="idx_refresh_tokens_token_hash">
+      <ColNames>token_hash</ColNames>
+      <ObjectId>24611</ObjectId>
+      <StateNumber>776</StateNumber>
+      <AccessMethodId>403</AccessMethodId>
+      <CollationNames>default</CollationNames>
+      <CollationIds>100</CollationIds>
+      <CollationParentNames>pg_catalog</CollationParentNames>
+    </index>
+    <key id="322" parent="270" name="refresh_tokens_pkey">
+      <NameSurrogate>1</NameSurrogate>
+      <ObjectId>24602</ObjectId>
+      <Primary>1</Primary>
+      <StateNumber>776</StateNumber>
+      <UnderlyingIndexId>24601</UnderlyingIndexId>
+    </key>
+    <key id="323" parent="270" name="refresh_tokens_token_hash_key">
+      <NameSurrogate>1</NameSurrogate>
+      <ObjectId>24604</ObjectId>
+      <StateNumber>776</StateNumber>
+      <UnderlyingIndexId>24603</UnderlyingIndexId>
+    </key>
+    <column id="324" parent="271" name="role_id">
+      <NotNull>1</NotNull>
+      <Position>1</Position>
+      <StateNumber>778</StateNumber>
+      <StoredType>uuid|0s</StoredType>
+      <TypeId>2950</TypeId>
+    </column>
+    <column id="325" parent="271" name="permission_id">
+      <NotNull>1</NotNull>
+      <Position>2</Position>
+      <StateNumber>778</StateNumber>
+      <StoredType>uuid|0s</StoredType>
+      <TypeId>2950</TypeId>
+    </column>
+    <column id="326" parent="271" name="created_at">
+      <NotNull>1</NotNull>
+      <Position>3</Position>
+      <StateNumber>778</StateNumber>
+      <StoredType>timestamp with time zone|0s</StoredType>
+      <TypeId>1184</TypeId>
+    </column>
+    <foreign-key id="327" parent="271" name="fk_role_permissions_role">
+      <ColNames>role_id</ColNames>
+      <ObjectId>24648</ObjectId>
+      <OnDelete>cascade</OnDelete>
+      <StateNumber>778</StateNumber>
+      <RefKeyColPositions>1</RefKeyColPositions>
+      <RefTableId>24612</RefTableId>
+    </foreign-key>
+    <foreign-key id="328" parent="271" name="fk_role_permissions_permission">
+      <ColNames>permission_id</ColNames>
+      <ObjectId>24653</ObjectId>
+      <OnDelete>cascade</OnDelete>
+      <StateNumber>778</StateNumber>
+      <RefKeyColPositions>1</RefKeyColPositions>
+      <RefTableId>24619</RefTableId>
+    </foreign-key>
+    <index id="329" parent="271" name="pk_role_permissions">
+      <ColNames>role_id
+permission_id</ColNames>
+      <ObjectId>24646</ObjectId>
+      <Primary>1</Primary>
+      <StateNumber>778</StateNumber>
+      <Unique>1</Unique>
+      <AccessMethodId>403</AccessMethodId>
+    </index>
+    <index id="330" parent="271" name="idx_role_permissions_permission_id">
+      <ColNames>permission_id</ColNames>
+      <ObjectId>24659</ObjectId>
+      <StateNumber>778</StateNumber>
+      <AccessMethodId>403</AccessMethodId>
+    </index>
+    <key id="331" parent="271" name="pk_role_permissions">
+      <ObjectId>24647</ObjectId>
+      <Primary>1</Primary>
+      <StateNumber>778</StateNumber>
+      <UnderlyingIndexId>24646</UnderlyingIndexId>
+    </key>
+    <column id="332" parent="272" name="id">
+      <NotNull>1</NotNull>
+      <Position>1</Position>
+      <StateNumber>778</StateNumber>
+      <StoredType>uuid|0s</StoredType>
+      <TypeId>2950</TypeId>
+    </column>
+    <column id="333" parent="272" name="code">
+      <NotNull>1</NotNull>
+      <Position>2</Position>
+      <StateNumber>778</StateNumber>
+      <StoredType>varchar(50)|0s</StoredType>
+      <TypeId>1043</TypeId>
+    </column>
+    <column id="334" parent="272" name="name">
+      <NotNull>1</NotNull>
+      <Position>3</Position>
+      <StateNumber>778</StateNumber>
+      <StoredType>varchar(100)|0s</StoredType>
+      <TypeId>1043</TypeId>
+    </column>
+    <column id="335" parent="272" name="description">
+      <Position>4</Position>
+      <StateNumber>778</StateNumber>
+      <StoredType>varchar(255)|0s</StoredType>
+      <TypeId>1043</TypeId>
+    </column>
+    <column id="336" parent="272" name="created_at">
+      <NotNull>1</NotNull>
+      <Position>5</Position>
+      <StateNumber>778</StateNumber>
+      <StoredType>timestamp with time zone|0s</StoredType>
+      <TypeId>1184</TypeId>
+    </column>
+    <column id="337" parent="272" name="updated_at">
+      <NotNull>1</NotNull>
+      <Position>6</Position>
+      <StateNumber>778</StateNumber>
+      <StoredType>timestamp with time zone|0s</StoredType>
+      <TypeId>1184</TypeId>
+    </column>
+    <index id="338" parent="272" name="pk_roles">
+      <ColNames>id</ColNames>
+      <ObjectId>24615</ObjectId>
+      <Primary>1</Primary>
+      <StateNumber>778</StateNumber>
+      <Unique>1</Unique>
+      <AccessMethodId>403</AccessMethodId>
+    </index>
+    <index id="339" parent="272" name="uk_roles_code">
+      <ColNames>code</ColNames>
+      <ObjectId>24617</ObjectId>
+      <StateNumber>778</StateNumber>
+      <Unique>1</Unique>
+      <AccessMethodId>403</AccessMethodId>
+      <CollationNames>default</CollationNames>
+      <CollationIds>100</CollationIds>
+      <CollationParentNames>pg_catalog</CollationParentNames>
+    </index>
+    <key id="340" parent="272" name="pk_roles">
+      <ObjectId>24616</ObjectId>
+      <Primary>1</Primary>
+      <StateNumber>778</StateNumber>
+      <UnderlyingIndexId>24615</UnderlyingIndexId>
+    </key>
+    <key id="341" parent="272" name="uk_roles_code">
+      <ObjectId>24618</ObjectId>
+      <StateNumber>778</StateNumber>
+      <UnderlyingIndexId>24617</UnderlyingIndexId>
+    </key>
+    <column id="342" parent="273" name="user_id">
+      <NotNull>1</NotNull>
+      <Position>1</Position>
+      <StateNumber>778</StateNumber>
+      <StoredType>uuid|0s</StoredType>
+      <TypeId>2950</TypeId>
+    </column>
+    <column id="343" parent="273" name="role_id">
+      <NotNull>1</NotNull>
+      <Position>2</Position>
+      <StateNumber>778</StateNumber>
+      <StoredType>uuid|0s</StoredType>
+      <TypeId>2950</TypeId>
+    </column>
+    <column id="344" parent="273" name="created_at">
+      <NotNull>1</NotNull>
+      <Position>3</Position>
+      <StateNumber>778</StateNumber>
+      <StoredType>timestamp with time zone|0s</StoredType>
+      <TypeId>1184</TypeId>
+    </column>
+    <foreign-key id="345" parent="273" name="fk_user_roles_user">
+      <ColNames>user_id</ColNames>
+      <ObjectId>24633</ObjectId>
+      <OnDelete>cascade</OnDelete>
+      <StateNumber>778</StateNumber>
+      <RefKeyColPositions>1</RefKeyColPositions>
+      <RefTableId>24586</RefTableId>
+    </foreign-key>
+    <foreign-key id="346" parent="273" name="fk_user_roles_role">
+      <ColNames>role_id</ColNames>
+      <ObjectId>24638</ObjectId>
+      <OnDelete>cascade</OnDelete>
+      <StateNumber>778</StateNumber>
+      <RefKeyColPositions>1</RefKeyColPositions>
+      <RefTableId>24612</RefTableId>
+    </foreign-key>
+    <index id="347" parent="273" name="pk_user_roles">
+      <ColNames>user_id
+role_id</ColNames>
+      <ObjectId>24631</ObjectId>
+      <Primary>1</Primary>
+      <StateNumber>778</StateNumber>
+      <Unique>1</Unique>
+      <AccessMethodId>403</AccessMethodId>
+    </index>
+    <index id="348" parent="273" name="idx_user_roles_role_id">
+      <ColNames>role_id</ColNames>
+      <ObjectId>24658</ObjectId>
+      <StateNumber>778</StateNumber>
+      <AccessMethodId>403</AccessMethodId>
+    </index>
+    <key id="349" parent="273" name="pk_user_roles">
+      <ObjectId>24632</ObjectId>
+      <Primary>1</Primary>
+      <StateNumber>778</StateNumber>
+      <UnderlyingIndexId>24631</UnderlyingIndexId>
     </key>
   </database-model>
 </dataSource>
