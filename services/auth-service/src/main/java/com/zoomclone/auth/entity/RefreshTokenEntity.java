@@ -15,6 +15,7 @@ import java.util.UUID;
 @AllArgsConstructor
 public class RefreshTokenEntity {
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @ManyToOne(fetch = FetchType.LAZY)

@@ -1,5 +1,6 @@
 package com.zoomclone.auth.entity;
 
+import com.zoomclone.common.security.enums.SystemRoleEnum;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -18,10 +19,11 @@ import java.util.UUID;
 public class RoleEntity {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @Column(nullable = false, unique = true, length = 50)
-    private String code;
+    private SystemRoleEnum code;
 
     @Column(nullable = false, length = 100)
     private String name;

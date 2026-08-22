@@ -1,10 +1,13 @@
 package com.zoomclone.auth.controller;
 
+import com.zoomclone.auth.dto.request.LoginRequest;
 import com.zoomclone.auth.dto.request.RegisterRequest;
+import com.zoomclone.auth.dto.response.UserInfoResponse;
 import com.zoomclone.auth.service.AuthService;
 import com.zoomclone.common.web.constant.AppConstants;
 import com.zoomclone.common.web.response.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,10 +22,23 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/signup")
-    public ResponseEntity<ApiResponse<Void>> signup(
-            @Valid @RequestBody RegisterRequest request
+    public ResponseEntity<ApiResponse<UserInfoResponse>> signup(
+            @Valid @RequestBody RegisterRequest request,
+            HttpServletRequest httpRequest
     ) {
-        authService.signup(request);
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+        String requestId = (String) httpRequest.getAttribute(AppConstants.REQUEST_ID);
+        UserInfoResponse userInfoResponse = authService.signup(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success(userInfoResponse, requestId));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<ApiResponse<UserInfoResponse>> login(
+            @Valid @RequestBody LoginRequest request,
+            HttpServletRequest httpRequest,
+            HttpServletResponse httpResponse
+    ) {
+        String requestId = (String) httpRequest.getAttribute(AppConstants.REQUEST_ID);
+        UserInfoResponse userInfo = authService.login(request, httpRequest, httpResponse);
+        return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.success(userInfo, requestId));
     }
 }

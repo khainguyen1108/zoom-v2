@@ -15,7 +15,7 @@ public class GlobalExceptionHandler {
         String requestId = (String) request.getAttribute(AppConstants.REQUEST_ID);
 
         return ResponseEntity
-                .badRequest()
+                .status(ex.getErrorCode().getHttpStatus())
                 .body(
                         ApiErrorResponse.of(
                                 ex.getErrorCode().getCode(),

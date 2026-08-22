@@ -35,13 +35,13 @@ public class JwtTokenProvider {
     /**
      * 1. Sinh Access Token (chứa userId, email và type = ACCESS)
      */
-    public String generateAccessToken(UUID userId, String email, List<SystemRoleEnum> roles) {
+    public String generateAccessToken(UUID userId, List<SystemRoleEnum> roles) {
         Date now = new Date();
         Date expiryDate = new Date(now.getTime() + jwtProperties.getAccessTokenValidity());
 
         return Jwts.builder()
                 .subject(userId.toString())
-                .claim("email", email)
+                .id(UUID.randomUUID().toString())
                 .claim("roles", roles)
                 .claim("type", "ACCESS")
                 .issuedAt(now)
@@ -59,24 +59,8 @@ public class JwtTokenProvider {
 
         return Jwts.builder()
                 .subject(userId.toString())
-                .id(UUID.randomUUID().toString()) // JTI: Định danh duy nhất cho từng refresh token
+                .id(UUID.randomUUID().toString())
                 .claim("type", "REFRESH")
-                .issuedAt(now)
-                .expiration(expiryDate)
-                .signWith(secretKey)
-                .compact();
-    }
-
-    /**
-     * 3. Sinh Password Reset Token
-     */
-    public String generatePasswordResetToken(UUID userId) {
-        Date now = new Date();
-        Date expiryDate = new Date(now.getTime() + jwtProperties.getPasswordResetTokenValidity());
-
-        return Jwts.builder()
-                .subject(userId.toString())
-                .claim("type", "PASSWORD_RESET")
                 .issuedAt(now)
                 .expiration(expiryDate)
                 .signWith(secretKey)
