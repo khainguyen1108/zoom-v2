@@ -46,6 +46,6 @@ public class TokenBlackListService {
     }
 
     public boolean isRefreshTokenBlacklisted(String token) {
-        return redisTemplate.hasKey(RedisKeyType.BLACKLIST_ACCESS.getKey(tokenProvider.getJtiFromToken(token)));
+        return redisTemplate.hasKey(RedisKeyType.BLACKLIST_REFRESH.getKey(tokenProvider.getJtiFromToken(token)));
     }
 }

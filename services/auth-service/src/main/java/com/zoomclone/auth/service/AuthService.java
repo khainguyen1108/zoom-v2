@@ -10,4 +10,5 @@ import jakarta.validation.Valid;
 public interface AuthService {
     UserInfoResponse signup(RegisterRequest request);
     UserInfoResponse login(LoginRequest request, HttpServletRequest httpRequest, HttpServletResponse httpResponse);
+    void refreshTokens(HttpServletRequest httpRequest, HttpServletResponse httpResponse);
 }

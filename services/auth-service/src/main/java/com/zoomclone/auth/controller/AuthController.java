@@ -41,4 +41,11 @@ public class AuthController {
         UserInfoResponse userInfo = authService.login(request, httpRequest, httpResponse);
         return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.success(userInfo, requestId));
     }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<?> refreshTokens(HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
+        authService.refreshTokens(httpRequest, httpResponse);
+
+        return ResponseEntity.ok().build();
+    }
 }

@@ -17,7 +17,7 @@ import java.time.Duration;
 public class CookieManagerService {
     private static final String ACCESS_TOKEN_NAME = "accessToken";
     private static final String REFRESH_TOKEN_NAME = "refreshToken";
-    private static final String REFRESH_TOKEN_PATH = "/api/auth/refresh";
+    private static final String REFRESH_TOKEN_PATH = "/api/v1/auth/refresh";
 
     private final JwtProperties jwtProperties;
 

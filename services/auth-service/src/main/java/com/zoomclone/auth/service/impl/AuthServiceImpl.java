@@ -14,6 +14,7 @@ import com.zoomclone.auth.service.AuthService;
 import com.zoomclone.common.security.enums.SystemRoleEnum;
 import com.zoomclone.common.security.jwt.JwtTokenProvider;
 import com.zoomclone.common.security.jwt.service.CookieManagerService;
+import com.zoomclone.common.security.jwt.service.TokenBlackListService;
 import com.zoomclone.common.security.jwt.service.TokenStorageService;
 import com.zoomclone.common.web.exception.BusinessException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -37,7 +38,6 @@ import static com.zoomclone.auth.exception.AuthErrorCode.DEFAULT_ROLE_NOTFOUND;
 public class AuthServiceImpl implements AuthService {
 
     private final AuthUserRepository userRepository;
-    private final RefreshTokenRepository refreshTokenRepository;
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider tokenProvider;
@@ -45,6 +45,7 @@ public class AuthServiceImpl implements AuthService {
     private final CookieManagerService cookieManager;
     private final RolePermissionRepository rolePermissionRepository;
     private final TokenStorageService tokenStorageService;
+    private final TokenBlackListService tokenBlackListService;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -67,7 +68,43 @@ public class AuthServiceImpl implements AuthService {
     public UserInfoResponse login(LoginRequest request, HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
         AuthUserEntity user = validateCredentials(request.getEmail(), request.getPassword());
         validateLoginable(user);
+        List<String> authorities = getAuthorities(user);
+        String accessToken = tokenProvider.generateAccessToken(user.getId(), authorities);
+        String refreshToken = tokenProvider.generateRefreshToken(user.getId());
+        tokenStorageService.setRefreshToken(user.getId(), refreshToken);
 
+        cookieManager.setTokenCookies(httpResponse, accessToken, refreshToken);
+
+        return UserInfoResponse.from(user);
+    }
+
+    @Override
+    public void refreshTokens(HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
+        String refreshToken = cookieManager.extractRefreshToken(httpRequest);
+        tokenProvider.validateToken(refreshToken);
+
+        if (tokenBlackListService.isRefreshTokenBlacklisted(refreshToken)) {
+            throw new BusinessException(AuthErrorCode.REFRESH_TOKEN_INVALID);
+        }
+
+        UUID userId = tokenProvider.getUserIdFromToken(refreshToken);
+
+        AuthUserEntity user = userRepository.findById(userId)
+                .orElseThrow(() -> new BusinessException(AuthErrorCode.USER_NOT_FOUND));
+
+        validateLoginable(user);
+        List<String> authorities = getAuthorities(user);
+
+        String accessToken = tokenProvider.generateAccessToken(userId, authorities);
+        String newRefreshToken = tokenProvider.generateRefreshToken(userId);
+        cookieManager.setTokenCookies(httpResponse, accessToken, refreshToken);
+
+        tokenBlackListService.blackListRefreshToken(refreshToken);
+
+        log.info("Refreshing tokens for user: userId={}", userId);
+    }
+
+    private List<String> getAuthorities(AuthUserEntity user) {
         List<SystemRoleEnum> roles = userRoleRepository.findAllByUserId(user.getId())
                 .stream()
                 .map(ur -> ur.getRole().getCode())
@@ -80,13 +117,8 @@ public class AuthServiceImpl implements AuthService {
         List<String> authorities = new ArrayList<>();
         roles.forEach(role -> authorities.add("ROLE_" + role.getValue()));
         authorities.addAll(permissions);
-        String accessToken = tokenProvider.generateAccessToken(user.getId(), authorities);
-        String refreshToken = tokenProvider.generateRefreshToken(user.getId());
-        tokenStorageService.setRefreshToken(user.getId(), refreshToken);
 
-        cookieManager.setTokenCookies(httpResponse, accessToken, refreshToken);
-
-        return UserInfoResponse.from(user);
+        return authorities;
     }
 
     private void validateLoginable(AuthUserEntity user) {
