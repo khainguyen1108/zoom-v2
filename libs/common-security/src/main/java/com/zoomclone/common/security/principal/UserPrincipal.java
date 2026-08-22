@@ -24,13 +24,13 @@ public class UserPrincipal implements UserDetails {
     @Builder.Default
     private Collection<? extends GrantedAuthority> authorities = Collections.singletonList(new SimpleGrantedAuthority("ROLE_USER"));
 
-    public static UserPrincipal create(UUID id, String email, List<String> roles) {
-        List<SimpleGrantedAuthority> authorities = roles.stream().map(SimpleGrantedAuthority::new).toList();
+    public static UserPrincipal create(UUID id, String email, List<String> authorities) {
+        List<SimpleGrantedAuthority> grantedAuthorities = authorities.stream().map(SimpleGrantedAuthority::new).toList();
 
         return UserPrincipal.builder()
                 .id(id)
                 .email(email)
-                .authorities(authorities)
+                .authorities(grantedAuthorities)
                 .build();
     }
 

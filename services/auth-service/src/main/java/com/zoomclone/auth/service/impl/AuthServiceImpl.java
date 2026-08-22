@@ -9,14 +9,12 @@ import com.zoomclone.auth.entity.UserRoleEntity;
 import com.zoomclone.auth.entity.id.UserRoleId;
 import com.zoomclone.auth.enums.AuthUserStatus;
 import com.zoomclone.auth.exception.AuthErrorCode;
-import com.zoomclone.auth.repository.AuthUserRepository;
-import com.zoomclone.auth.repository.RefreshTokenRepository;
-import com.zoomclone.auth.repository.RoleRepository;
-import com.zoomclone.auth.repository.UserRoleRepository;
-import com.zoomclone.auth.security.service.CookieManager;
+import com.zoomclone.auth.repository.*;
 import com.zoomclone.auth.service.AuthService;
 import com.zoomclone.common.security.enums.SystemRoleEnum;
 import com.zoomclone.common.security.jwt.JwtTokenProvider;
+import com.zoomclone.common.security.jwt.service.CookieManagerService;
+import com.zoomclone.common.security.jwt.service.TokenStorageService;
 import com.zoomclone.common.web.exception.BusinessException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -27,6 +25,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -43,7 +42,9 @@ public class AuthServiceImpl implements AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider tokenProvider;
     private final UserRoleRepository userRoleRepository;
-    private final CookieManager cookieManager;
+    private final CookieManagerService cookieManager;
+    private final RolePermissionRepository rolePermissionRepository;
+    private final TokenStorageService tokenStorageService;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -65,13 +66,24 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public UserInfoResponse login(LoginRequest request, HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
         AuthUserEntity user = validateCredentials(request.getEmail(), request.getPassword());
+        validateLoginable(user);
+
         List<SystemRoleEnum> roles = userRoleRepository.findAllByUserId(user.getId())
                 .stream()
-                .map(UserRoleEntity::getRole)
-                .map(RoleEntity::getCode).toList();
-        validateLoginable(user);
-        String accessToken = tokenProvider.generateAccessToken(user.getId(), roles);
+                .map(ur -> ur.getRole().getCode())
+                .toList();
+
+        List<String> permissions = rolePermissionRepository.findAllByRoleCodeIn(roles)
+                .stream()
+                .map(rp -> rp.getPermission().getCode())
+                .toList();
+        List<String> authorities = new ArrayList<>();
+        roles.forEach(role -> authorities.add("ROLE_" + role.getValue()));
+        authorities.addAll(permissions);
+        String accessToken = tokenProvider.generateAccessToken(user.getId(), authorities);
         String refreshToken = tokenProvider.generateRefreshToken(user.getId());
+        tokenStorageService.setRefreshToken(user.getId(), refreshToken);
+
         cookieManager.setTokenCookies(httpResponse, accessToken, refreshToken);
 
         return UserInfoResponse.from(user);

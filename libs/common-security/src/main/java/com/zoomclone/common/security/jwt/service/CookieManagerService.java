@@ -1,4 +1,5 @@
-package com.zoomclone.auth.security.service;
+package com.zoomclone.common.security.jwt.service;
+
 
 import com.zoomclone.common.security.jwt.JwtProperties;
 import jakarta.servlet.http.Cookie;
@@ -13,7 +14,7 @@ import java.time.Duration;
 
 @Service
 @RequiredArgsConstructor
-public class CookieManager {
+public class CookieManagerService {
     private static final String ACCESS_TOKEN_NAME = "accessToken";
     private static final String REFRESH_TOKEN_NAME = "refreshToken";
     private static final String REFRESH_TOKEN_PATH = "/api/auth/refresh";

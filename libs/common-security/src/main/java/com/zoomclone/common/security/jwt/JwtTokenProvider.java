@@ -35,14 +35,14 @@ public class JwtTokenProvider {
     /**
      * 1. Sinh Access Token (chứa userId, email và type = ACCESS)
      */
-    public String generateAccessToken(UUID userId, List<SystemRoleEnum> roles) {
+    public String generateAccessToken(UUID userId, List<String> authorities) {
         Date now = new Date();
         Date expiryDate = new Date(now.getTime() + jwtProperties.getAccessTokenValidity());
 
         return Jwts.builder()
                 .subject(userId.toString())
                 .id(UUID.randomUUID().toString())
-                .claim("roles", roles)
+                .claim("authorities", authorities)
                 .claim("type", "ACCESS")
                 .issuedAt(now)
                 .expiration(expiryDate)
@@ -78,6 +78,15 @@ public class JwtTokenProvider {
                 .getPayload();
     }
 
+    public Integer getTokenVersionFromToken(String token) {
+        Claims claims = getClaimsFromToken(token);
+        return claims.get("version", Integer.class);
+    }
+
+    public String getJtiFromToken(String token) {
+        return getClaimsFromToken(token).getId();
+    }
+
     /**
      * 5. Lấy User ID (UUID) từ Token
      */
@@ -95,9 +104,9 @@ public class JwtTokenProvider {
     }
 
     @SuppressWarnings("unchecked")
-    public List<String> getRolesFromToken(String token) {
+    public List<String> getAuthoritiesFromToken(String token) {
         Claims claims = getClaimsFromToken(token);
-        return claims.get("roles", List.class);
+        return claims.get("authorities", List.class);
     }
 
     /**
@@ -119,27 +128,16 @@ public class JwtTokenProvider {
         if (!StringUtils.hasText(token)) {
             throw new BusinessException(CommonErrorCode.TOKEN_NOT_FOUND);
         }
-        try {
-            Jwts.parser()
-                    .verifyWith(secretKey)
-                    .build()
-                    .parseSignedClaims(token);
-        } catch (ExpiredJwtException e) {
-            log.warn("JWT token đã hết hạn: {}", e.getMessage());
-            throw new BusinessException(CommonErrorCode.EXPIRED_TOKEN);
-        } catch (SecurityException | MalformedJwtException e) {
-            log.warn("Chữ ký hoặc cấu trúc JWT không hợp lệ: {}", e.getMessage());
-            throw new BusinessException(CommonErrorCode.INVALID_TOKEN);
-        } catch (UnsupportedJwtException | IllegalArgumentException e) {
-            log.warn("JWT không được hỗ trợ hoặc rỗng: {}", e.getMessage());
+        if (!validateSignatureAndExpiry(token)) {
             throw new BusinessException(CommonErrorCode.INVALID_TOKEN);
         }
     }
 
-    public boolean isValidToken(String token) {
+    private boolean validateSignatureAndExpiry(String token) {
         try {
-            validateToken(token);
-            return true;
+            Claims claims = getClaimsFromToken(token);
+            Date expiration = claims.getExpiration();
+            return expiration.after(new Date());
         } catch (Exception e) {
             return false;
         }

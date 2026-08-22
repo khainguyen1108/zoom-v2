@@ -8,7 +8,10 @@ import java.time.Duration;
 @Getter
 @RequiredArgsConstructor
 public enum RedisKeyType {
-    ROLE_PERMISSIONS("auth:role:{roleCode}", "permissions assigned to a role", RedisDataType.SET, Duration.ofDays(1));
+    BLACKLIST_ACCESS("blacklist:access:{token}", "Access token blacklist", RedisDataType.STRING, null), // Dynamic TTL
+    BLACKLIST_REFRESH("blacklist:refresh:{token}", "Refresh token blacklist", RedisDataType.STRING, null), // Dynamic TTL
+    BLACKLIST_USERID("blacklist:userid:{userId}", "User blacklist", RedisDataType.STRING, null),
+    REFRESH_TOKEN("refresh_token:{userId}", "refresh token", RedisDataType.STRING, Duration.ofDays(7));
 
     private final String keyPattern;
     private final String description;

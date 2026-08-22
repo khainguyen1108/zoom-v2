@@ -1,5 +1,7 @@
 package com.zoomclone.common.security.jwt;
 
+import com.zoomclone.common.security.jwt.service.CookieManagerService;
+import com.zoomclone.common.security.jwt.service.TokenBlackListService;
 import com.zoomclone.common.security.principal.UserPrincipal;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -26,6 +28,8 @@ import java.util.UUID;
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtTokenProvider tokenProvider;
+    private final CookieManagerService cookieManager;
+    private final TokenBlackListService tokenBlackListService;
 
     @Override
     protected void doFilterInternal(
@@ -34,14 +38,21 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             @NonNull FilterChain filterChain
     ) throws ServletException, IOException {
         try {
-            String jwt = getJwtFromRequest(request);
+            String jwt = cookieManager.extractAccessToken(request);
 
-            if (StringUtils.hasText(jwt) && tokenProvider.isValidToken(jwt)) {
+            if (StringUtils.hasText(jwt)) {
+                tokenProvider.validateToken(jwt);
                 UUID userId = tokenProvider.getUserIdFromToken(jwt);
-                String email = tokenProvider.getEmailFromToken(jwt);
-                List<String> roles = tokenProvider.getRolesFromToken(jwt);
 
-                UserPrincipal principal = UserPrincipal.create(userId, email, roles);
+                if (tokenBlackListService.isAccessTokenBlacklisted(jwt)) {
+                    log.warn("Rejected blacklisted token: userId={}", userId);
+                    filterChain.doFilter(request, response);
+                    return;
+                }
+
+                String email = tokenProvider.getEmailFromToken(jwt);
+                List<String> authorities = tokenProvider.getAuthoritiesFromToken(jwt);
+                UserPrincipal principal = UserPrincipal.create(userId, email, authorities);
                 UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(principal, null, principal.getAuthorities());
                 authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
@@ -52,13 +63,5 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         filterChain.doFilter(request, response);
-    }
-
-    private String getJwtFromRequest(HttpServletRequest request) {
-        String bearerToken = request.getHeader("Authorization");
-        if (StringUtils.hasText(bearerToken) && bearerToken.startsWith("Bearer ")) {
-            return bearerToken.substring(7);
-        }
-        return null;
     }
 }
