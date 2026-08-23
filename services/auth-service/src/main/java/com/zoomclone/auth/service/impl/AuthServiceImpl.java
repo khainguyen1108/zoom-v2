@@ -95,13 +95,36 @@ public class AuthServiceImpl implements AuthService {
         validateLoginable(user);
         List<String> authorities = getAuthorities(user);
 
-        String accessToken = tokenProvider.generateAccessToken(userId, authorities);
+        String newAccessToken = tokenProvider.generateAccessToken(userId, authorities);
         String newRefreshToken = tokenProvider.generateRefreshToken(userId);
-        cookieManager.setTokenCookies(httpResponse, accessToken, refreshToken);
+        cookieManager.setTokenCookies(httpResponse, newAccessToken, newRefreshToken);
 
         tokenBlackListService.blackListRefreshToken(refreshToken);
 
         log.info("Refreshing tokens for user: userId={}", userId);
+    }
+
+    @Override
+    public void logout(HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
+        String accessToken = cookieManager.extractAccessToken(httpRequest);
+        String refreshToken = cookieManager.extractRefreshToken(httpRequest);
+        tokenBlackListService.blackListAccessToken(accessToken);
+        tokenBlackListService.blackListRefreshToken(refreshToken);
+        cookieManager.clearTokenCookies(httpResponse);
+
+        log.info("Logging out user");
+    }
+
+    @Override
+    public UserInfoResponse getMyUserInfo(HttpServletRequest httpRequest) {
+        String accessToken = cookieManager.extractAccessToken(httpRequest);
+        tokenProvider.validateToken(accessToken);
+
+        UUID userId = tokenProvider.getUserIdFromToken(accessToken);
+
+        AuthUserEntity user = userRepository.findById(userId)
+                .orElseThrow(() -> new BusinessException(AuthErrorCode.USER_NOT_FOUND));
+        return UserInfoResponse.from(user);
     }
 
     private List<String> getAuthorities(AuthUserEntity user) {

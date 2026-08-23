@@ -48,4 +48,18 @@ public class AuthController {
 
         return ResponseEntity.ok().build();
     }
+
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout(HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
+        authService.logout(httpRequest, httpResponse);
+
+        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<ApiResponse<UserInfoResponse>> getMe(HttpServletRequest httpRequest) {
+        UserInfoResponse response = authService.getMyUserInfo(httpRequest);
+
+        return ResponseEntity.ok().body(ApiResponse.success(response));
+    }
 }
