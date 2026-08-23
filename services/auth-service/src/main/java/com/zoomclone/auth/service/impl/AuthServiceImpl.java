@@ -11,6 +11,7 @@ import com.zoomclone.auth.enums.AuthUserStatus;
 import com.zoomclone.auth.exception.AuthErrorCode;
 import com.zoomclone.auth.repository.*;
 import com.zoomclone.auth.service.AuthService;
+import com.zoomclone.auth.service.EmailVerificationService;
 import com.zoomclone.common.security.enums.SystemRoleEnum;
 import com.zoomclone.common.security.jwt.JwtTokenProvider;
 import com.zoomclone.common.security.jwt.service.CookieManagerService;
@@ -46,11 +47,15 @@ public class AuthServiceImpl implements AuthService {
     private final RolePermissionRepository rolePermissionRepository;
     private final TokenStorageService tokenStorageService;
     private final TokenBlackListService tokenBlackListService;
+    private final EmailVerificationService emailVerificationService;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public UserInfoResponse signup(RegisterRequest request) {
-        validateEmailNotExists(request.getEmail());
+        if (!emailVerificationService.isEmailVerified(request.email())) {
+            throw new BusinessException(AuthErrorCode.EMAIL_NOT_VERIFIED);
+        }
+        validateEmailNotExists(request.email());
         AuthUserEntity user = createUser(request);
 
         userRepository.save(user);
@@ -65,6 +70,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public UserInfoResponse login(LoginRequest request, HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
         AuthUserEntity user = validateCredentials(request.getEmail(), request.getPassword());
         validateLoginable(user);
@@ -79,6 +85,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public void refreshTokens(HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
         String refreshToken = cookieManager.extractRefreshToken(httpRequest);
         tokenProvider.validateToken(refreshToken);
@@ -116,6 +123,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public UserInfoResponse getMyUserInfo(HttpServletRequest httpRequest) {
         String accessToken = cookieManager.extractAccessToken(httpRequest);
         tokenProvider.validateToken(accessToken);
@@ -176,9 +184,9 @@ public class AuthServiceImpl implements AuthService {
     private AuthUserEntity createUser(RegisterRequest request) {
         return AuthUserEntity.builder()
                 .id(UUID.randomUUID())
-                .email(request.getEmail().trim().toLowerCase())
-                .passwordHash(passwordEncoder.encode(request.getPassword()))
-                .fullName(request.getFullName().trim())
+                .email(request.email().trim().toLowerCase())
+                .passwordHash(passwordEncoder.encode(request.password()))
+                .fullName(request.fullName().trim())
                 .status(AuthUserStatus.ACTIVE)
                 .createdAt(OffsetDateTime.now())
                 .updatedAt(OffsetDateTime.now())
@@ -186,7 +194,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     private void assignDefaultRole(AuthUserEntity user) {
-        RoleEntity role = roleRepository.findByCode(SystemRoleEnum.ROLE_USER.getValue())
+        RoleEntity role = roleRepository.findByCode(SystemRoleEnum.ROLE_USER)
                 .orElseThrow(() -> new BusinessException(DEFAULT_ROLE_NOTFOUND));
 
         UserRoleEntity userRole = UserRoleEntity.builder()

@@ -87,7 +87,7 @@ public class MeetingServiceImpl implements MeetingService {
     public PageResponse<MeetingResponse> getMyMeetings(MeetingStatus status, Pageable pageable) {
         UUID userId = SecurityUtils.getCurrentUserId();
         Specification<MeetingEntity> spec = Specification
-                .where(MeetingSpecifications.hostIdEquals(userId))
+                .where(MeetingSpecifications.hostUserIdEquals(userId))
                 .and(MeetingSpecifications.statusEquals(status));
 
         Pageable resolvedPageable = PageUtils.withDefaultSort(pageable);

@@ -27,3 +27,8 @@ spring:
 app:
   meeting:
     base-join-url: http://localhost:3000/j
+
+livekit:
+  url: ${LIVEKIT_URL:ws://localhost:7880}
+  api-secret: ${LIVEKIT_API_SECRET:secret1234567890abcdef}
+  api-key: ${LIVEKIT_API_KEY:devkey}

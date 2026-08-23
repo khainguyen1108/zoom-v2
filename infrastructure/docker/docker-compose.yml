@@ -65,6 +65,19 @@ services:
       - miniodata:/data
     networks:
       - zoom-network
+  livekit:
+    image: livekit/livekit-server:latest
+    container_name: zoom-livekit
+    restart: unless-stopped
+    command: --dev
+    ports:
+      - "7880:7880"       # Cổng WebSocket kết nối gọi video WebRTC
+      - "7881:7881"       # Cổng HTTP TCP API
+      - "7882:7882/udp"   # Cổng UDP truyền dữ liệu media Audio/Video
+    environment:
+      - "LIVEKIT_KEYS=devkey: secret1234567890abcdef"
+    networks:
+      - zoom-network
 
 volumes:
   pgdata:

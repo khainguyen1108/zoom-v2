@@ -7,8 +7,8 @@ import org.springframework.data.jpa.domain.Specification;
 import java.util.UUID;
 
 public final class MeetingSpecifications {
-    public static Specification<MeetingEntity> hostIdEquals(UUID userId) {
-        return (root, query, cb) -> cb.equal(root.get("hostId"), userId);
+    public static Specification<MeetingEntity> hostUserIdEquals(UUID userId) {
+        return (root, query, cb) -> cb.equal(root.get("hostUserId"), userId);
     }
 
     public static Specification<MeetingEntity> statusEquals(MeetingStatus status) {

@@ -1,9 +1,12 @@
 package com.zoomclone.auth.controller;
 
+import com.zoomclone.auth.dto.request.EmailSendRequest;
+import com.zoomclone.auth.dto.request.EmailVerifyRequest;
 import com.zoomclone.auth.dto.request.LoginRequest;
 import com.zoomclone.auth.dto.request.RegisterRequest;
 import com.zoomclone.auth.dto.response.UserInfoResponse;
 import com.zoomclone.auth.service.AuthService;
+import com.zoomclone.auth.service.EmailVerificationService;
 import com.zoomclone.common.web.constant.AppConstants;
 import com.zoomclone.common.web.response.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
@@ -20,6 +23,8 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final AuthService authService;
+    private final EmailVerificationService emailVerificationService;
+
 
     @PostMapping("/signup")
     public ResponseEntity<ApiResponse<UserInfoResponse>> signup(
@@ -61,5 +66,18 @@ public class AuthController {
         UserInfoResponse response = authService.getMyUserInfo(httpRequest);
 
         return ResponseEntity.ok().body(ApiResponse.success(response));
+    }
+
+    @PostMapping("/email/verification")
+    public ResponseEntity<?> sendVerificationEmail(@Valid @RequestBody EmailSendRequest request) {
+        emailVerificationService.sendVerificationEmail(request.email());
+
+        return ResponseEntity.ok().build();
+    }
+
+    @PutMapping("/email/verification")
+    public ResponseEntity<?> verifyEmail(@Valid @RequestBody EmailVerifyRequest emailVerifyRequest){
+        emailVerificationService.verifyEmail(emailVerifyRequest.email(), emailVerifyRequest.verificationCode());
+        return ResponseEntity.ok().build();
     }
 }

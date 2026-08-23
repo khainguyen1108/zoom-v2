@@ -1,0 +1,5 @@
+package com.zoomclone.meeting.enums;
+
+public enum ParticipantRole {
+    HOST, CO_HOST, PARTICIPANT
+}
