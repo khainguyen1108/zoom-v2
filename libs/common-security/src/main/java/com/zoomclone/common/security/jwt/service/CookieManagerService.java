@@ -62,20 +62,22 @@ public class CookieManagerService {
     }
 
     private ResponseCookie buildCookie(String value, Duration maxAge) {
+        //todo: add secure cookie
         return ResponseCookie.from(ACCESS_TOKEN_NAME, value)
                 .httpOnly(true)
-                .secure(true)
-                .sameSite("None")
+                .secure(false)
+                .sameSite("Lax")
                 .path("/")
                 .maxAge(maxAge)
                 .build();
     }
 
     private ResponseCookie buildRefreshTokenCookie(String value, Duration maxAge) {
+        //todo: add secure cookie
         return ResponseCookie.from(REFRESH_TOKEN_NAME, value)
                 .httpOnly(true)
-                .secure(true)
-                .sameSite("None")
+                .secure(false)
+                .sameSite("Lax")
                 .path(REFRESH_TOKEN_PATH)
                 .maxAge(maxAge)
                 .build();

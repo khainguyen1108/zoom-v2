@@ -201,6 +201,15 @@
       @close="isSettingsOpen = false"
     />
 
+    <!-- Leave Meeting Modal -->
+    <LeaveMeetingModal
+      :is-open="isLeaveModalOpen"
+      :is-host="isHost"
+      @close="isLeaveModalOpen = false"
+      @end-all="handleEndMeetingForAll"
+      @leave="handleJustLeaveMeeting"
+    />
+
     <!-- Invite Modal -->
     <InviteModal
       :is-open="isInviteModalOpen"
@@ -219,6 +228,7 @@ import ParticipantsDrawer from '@/components/meeting/ParticipantsDrawer.vue'
 import ChatDrawer from '@/components/meeting/ChatDrawer.vue'
 import SettingsModal from '@/components/meeting/SettingsModal.vue'
 import InviteModal from '@/views/dashboard/InviteModal.vue'
+import LeaveMeetingModal from '@/components/meeting/LeaveMeetingModal.vue'
 import { useLiveKit } from '@/composables/useLiveKit'
 import { useMeetingStore } from '@/stores/meeting'
 import { useAuthStore } from '@/stores/auth'
@@ -243,6 +253,7 @@ const isParticipantsOpen = ref(false)
 const isChatOpen = ref(false)
 const isSettingsOpen = ref(false)
 const isInviteModalOpen = ref(false)
+const isLeaveModalOpen = ref(false)
 
 const layoutMode = ref<'grid' | 'pip'>('grid')
 
@@ -429,19 +440,33 @@ const handleToggleLock = async () => {
   }
 }
 
-const handleLeaveConfirmation = async () => {
-  if (isHost.value) {
-    const endForAll = confirm('Bạn là Host. Nhấn OK để "Kết thúc cuộc họp cho tất cả mọi người", hoặc Cancel để "Rời phòng".')
-    if (endForAll && currentMeeting.value) {
-      try {
-        await meetingStore.endMeeting(currentMeeting.value.id)
-        toast.info('Cuộc họp đã kết thúc')
-      } catch {
-        // ignore
-      }
+const handleLeaveConfirmation = () => {
+  isLeaveModalOpen.value = true
+}
+
+const handleEndMeetingForAll = async () => {
+  isLeaveModalOpen.value = false
+  if (currentMeeting.value) {
+    try {
+      await meetingStore.endMeeting(currentMeeting.value.id)
+      toast.info('Cuộc họp đã kết thúc cho tất cả mọi người')
+    } catch {
+      // ignore
     }
   }
+  await disconnect()
+  router.push('/dashboard')
+}
 
+const handleJustLeaveMeeting = async () => {
+  isLeaveModalOpen.value = false
+  if (currentMeeting.value) {
+    try {
+      await meetingStore.leaveMeeting(currentMeeting.value.id)
+    } catch {
+      // ignore
+    }
+  }
   await disconnect()
   router.push('/dashboard')
 }

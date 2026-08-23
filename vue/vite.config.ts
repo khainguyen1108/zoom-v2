@@ -15,12 +15,12 @@ export default defineConfig({
     port: 3000,
     proxy: {
       '/api/v1/auth': {
-        target: 'http://localhost:8081',
+        target: 'http://192.168.10.69:8081',
         changeOrigin: true,
         secure: false,
       },
       '/api/v1/meetings': {
-        target: 'http://localhost:8082',
+        target: 'http://192.168.10.69:8082',
         changeOrigin: true,
         secure: false,
       },

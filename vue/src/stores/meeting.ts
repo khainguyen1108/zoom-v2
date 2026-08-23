@@ -247,6 +247,14 @@ export const useMeetingStore = defineStore('meeting', () => {
     }
   }
 
+  const leaveMeeting = async (meetingId: string) => {
+    try {
+      await meetingService.leaveMeeting(meetingId)
+    } catch {
+      // ignore
+    }
+  }
+
   return {
     meetings,
     currentMeeting,
@@ -274,5 +282,6 @@ export const useMeetingStore = defineStore('meeting', () => {
     admitParticipant,
     rejectParticipant,
     kickParticipant,
+    leaveMeeting,
   }
 })

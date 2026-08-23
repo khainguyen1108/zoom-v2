@@ -40,7 +40,7 @@ sequenceDiagram
 
 ---
 
-## 2. Triển Khai Phía Backend (`services/meeting-service`)
+## 2. Triển Khai Phía Backend (`../services/meeting-service`)
 
 ### Bước 2.1: Tạo `WaitingRoomSseService.java`
 Quản lý các `SseEmitter` của Host và Participant, xử lý timeout và ngắt kết nối an toàn.
@@ -193,7 +193,7 @@ public class WaitingRoomSseServiceImpl implements WaitingRoomSseService {
 
 ### Bước 2.3: Thêm SSE Endpoints trong `MeetingParticipantController.java`
 
-**File:** `services/meeting-service/src/main/java/com/zoomclone/meeting/controller/MeetingParticipantController.java`
+**File:** `../services/meeting-service/src/main/java/com/zoomclone/meeting/controller/MeetingParticipantController.java`
 
 ```java
     private final WaitingRoomSseService waitingRoomSseService;
