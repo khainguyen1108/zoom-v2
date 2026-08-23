@@ -29,6 +29,6 @@ app:
     base-join-url: http://localhost:3000/j
 
 livekit:
-  url: ${LIVEKIT_URL:ws://localhost:7880}
+  url: ${LIVEKIT_URL:ws://192.168.10.69:7880}
   api-secret: ${LIVEKIT_API_SECRET:secret1234567890abcdef}
   api-key: ${LIVEKIT_API_KEY:devkey}
