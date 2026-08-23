@@ -69,10 +69,12 @@ services:
     image: livekit/livekit-server:latest
     container_name: zoom-livekit
     restart: unless-stopped
-    command: --dev
+    command: --config /etc/livekit.yaml --node-ip 192.168.10.69
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml
     ports:
       - "7880:7880"       # Cổng WebSocket kết nối gọi video WebRTC
-      - "7881:7881"       # Cổng HTTP TCP API
+      - "7881:7881"       # Cổng TCP fallback API
       - "7882:7882/udp"   # Cổng UDP truyền dữ liệu media Audio/Video
     environment:
       - "LIVEKIT_KEYS=devkey: secret1234567890abcdef"
